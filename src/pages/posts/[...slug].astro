@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { TEMAS, fecha } from '../../temas';
+import { postsPublicados } from '../../posts';
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const t = TEMAS[post.data.tema];
+---
+<Base titulo={post.data.titulo} descripcion={post.data.resumen}>
+  <article class="post" style={`--color-tema: ${t.color}`}>
+    <a class="etiqueta" href={`/temas/${post.data.tema}/`}>{t.icono} {t.nombre}</a>
+    <h1>{post.data.titulo}</h1>
+    <time datetime={post.data.fecha.toISOString()}>{fecha(post.data.fecha)}</time>
+    <div class="contenido"><Content /></div>
+    <p class="volver"><a href="/">← Volver al inicio</a></p>
+  </article>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaPost from '../../components/TarjetaPost.astro';
+import { TEMAS, type TemaId } from '../../temas';
+import { postsPublicados } from '../../posts';
+
+export function getStaticPaths() {
+  return Object.keys(TEMAS).map((tema) => ({ params: { tema } }));
+}
+const tema = Astro.params.tema as TemaId;
+const t = TEMAS[tema];
+const posts = (await postsPublicados()).filter((p) => p.data.tema === tema);
+---
+<Base titulo={t.nombre} descripcion={t.descripcion}>
+  <section class="portada" style={`--color-tema: ${t.color}`}>
+    <h1>{t.icono} {t.nombre}</h1>
+    <p>{t.descripcion}</p>
+  </section>
+  {posts.length === 0
+    ? <p class="vacio">Todavía no hay entradas en este tema. ¡Pronto!</p>
+    : <div class="rejilla">{posts.map((p) => <TarjetaPost post={p} />)}</div>}
+</Base>

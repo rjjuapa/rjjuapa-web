@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { TEMAS } from '../temas';
+
+interface Props { titulo?: string; descripcion?: string }
+const { titulo, descripcion = 'Blog personal sobre meteorología, agapornis, domótica e ingeniería.' } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · rjjuapa` : 'rjjuapa · blog personal';
+const ruta = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(ruta, Astro.site)} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera-fila">
+        <a class="logo" href="/">rjjuapa<span>.link</span></a>
+        <nav>
+          {Object.entries(TEMAS).map(([id, t]) => (
+            <a href={`/temas/${id}/`} class:list={{ activo: ruta.startsWith(`/temas/${id}`) }}>{t.icono} {t.nombre}</a>
+          ))}
+          <a href="/sobre-mi/" class:list={{ activo: ruta.startsWith('/sobre-mi') }}>Sobre mí</a>
+        </nav>
+      </div>
+    </header>
+    <main class="contenedor">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="contenedor">© {new Date().getFullYear()} rjjuapa · Hecho con <a href="https://astro.build">Astro</a></div>
+    </footer>
+  </body>
+</html>

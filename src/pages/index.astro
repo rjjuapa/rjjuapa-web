@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaPost from '../components/TarjetaPost.astro';
+import { TEMAS } from '../temas';
+import { postsPublicados } from '../posts';
+const posts = await postsPublicados();
+---
+<Base>
+  <section class="portada">
+    <h1>Hola, bienvenido a mi rincón</h1>
+    <p>Escribo sobre lo que me apasiona: el tiempo que hace (y el que hará), mis agapornis, la casa inteligente y la ingeniería.</p>
+  </section>
+
+  <section class="temas">
+    {Object.entries(TEMAS).map(([id, t]) => (
+      <a class="tema" href={`/temas/${id}/`} style={`--color-tema: ${t.color}`}>
+        <span class="tema-icono">{t.icono}</span>
+        <strong>{t.nombre}</strong>
+        <small>{t.descripcion}</small>
+      </a>
+    ))}
+  </section>
+
+  <h2>Últimas entradas</h2>
+  <div class="rejilla">
+    {posts.map((p) => <TarjetaPost post={p} />)}
+  </div>
+</Base>

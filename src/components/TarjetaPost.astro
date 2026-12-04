@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TEMAS, fecha } from '../temas';
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const t = TEMAS[post.data.tema];
+---
+<article class="tarjeta" style={`--color-tema: ${t.color}`}>
+  <a href={`/posts/${post.id}/`}>
+    <span class="etiqueta">{t.icono} {t.nombre}</span>
+    <h3>{post.data.titulo}</h3>
+    <p>{post.data.resumen}</p>
+    <time datetime={post.data.fecha.toISOString()}>{fecha(post.data.fecha)}</time>
+  </a>
+</article>
