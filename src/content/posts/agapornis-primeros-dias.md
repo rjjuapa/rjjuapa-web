@@ -5,7 +5,10 @@ fecha: 2026-12-03
 tema: agapornis
 ---
 
-Post de ejemplo sobre agapornis. Cámbialo por tu propia experiencia.
+Mi vida con los agapornis empezo por casualidad. Un caluroso día de Julio, a las 14, me tropecé
+con una bolita de colores, que al acercarme resultó ser un pobre pajarito, medio deshidratado,
+mirándome con cara de no poder escapar, aunque se le estuviera acercando un desconocido gigante.
+Rápidamente mis planes cambiaron y volví a casa con él y le di agua y fruta, que me aceptó sin dudarlo.
 
 ## Lo básico
 
